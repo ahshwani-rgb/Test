@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<meta name="theme-color" content="#0BBFB5"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<title>Führerschein — شۆفێری</title>
+
+  <link rel="manifest" href="manifest.json"/>
+  <meta name="theme-color" content="#0BBFB5"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+  <meta name="apple-mobile-web-app-title" content="Führerschein"/>
+  <link rel="apple-touch-icon" href="icon-192.png"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --teal:#0BBFB5;
+  --teal-dark:#09A89F;
+  --teal-light:#E6F9F8;
+  --orange:#FF9500;
+  --orange-light:#FFF4E0;
+  --red:#FF3B30;
+  --green:#34C759;
+  --blue:#007AFF;
+  --gray1:#F2F2F7;
+  --gray2:#E5E5EA;
+  --gray3:#C7C7CC;
+  --gray4:#8E8E93;
+  --gray5:#636366;
+  --text:#1C1C1E;
+  --text2:#3C3C43;
+  --white:#FFFFFF;
+  --font:'Nunito',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:#1a1a2e}
+body{display:flex;align-items:center;justify-content:center;font-family:var(--font)}
+.phone-wrap{position:relative;width:393px;height:852px}
+.phone-shell{
+  position:absolute;inset:0;
+  background:var(--white);border-radius:50px;
+  box-shadow:0 30px 80px rgba(0,0,0,0.5),0 0 0 12px #1a1a1a,0 0 0 14px #2a2a2a,inset 0 0 0 1px rgba(255,255,255,0.05);
+  overflow:hidden;display:flex;flex-direction:column
+}
+/* Status Bar */
+.status{height:52px;background:var(--white);display:flex;align-items:flex-end;padding:0 28px 8px;justify-content:space-between;flex-shrink:0;position:relative;z-index:10}
+.status-time{font-size:15px;font-weight:700;color:var(--text)}
+.status-icons{display:flex;align-items:center;gap:5px}
+.status-icons svg{width:16px;height:12px;fill:var(--text)}
+/* Nav Bar */
+.nav-header{
+  height:56px;background:var(--white);border-bottom:0.5px solid var(--gray2);
+  display:flex;align-items:center;padding:0 16px;
+  justify-content:space-between;flex-shrink:0;position:relative;z-index:10
+}
+.nav-back{width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:none;background:none}
+.nav-back svg{width:20px;height:20px;fill:var(--teal)}
+.nav-title{font-size:17px;font-weight:700;color:var(--text)}
+.nav-right{width:36px;display:flex;justify-content:flex-end}
+.lang-toggle{
+  display:flex;border-radius:10px;overflow:hidden;border:1.5px solid var(--gray2);
+  flex-shrink:0
+}
+.lang-btn{
+  padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer;
+  border:none;font-family:var(--font);
+  display:flex;align-items:center;gap:4px;
+  background:var(--gray1);color:var(--gray4);transition:all 0.2s
+}
+.lang-btn.active{background:var(--teal);color:#fff}
+.lang-btn img{width:18px;height:13px;border-radius:2px;object-fit:cover}
+/* Content */
+.app-content{flex:1;overflow-y:auto;overflow-x:hidden;background:var(--gray1)}
+.app-content::-webkit-scrollbar{display:none}
+/* Bottom Tab Bar */
+.tab-bar{
+  height:82px;background:var(--white);border-top:0.5px solid var(--gray2);
+  display:flex;align-items:flex-start;padding-top:10px;
+  flex-shrink:0
+}
+.tab-item{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+  cursor:pointer;border:none;background:none;font-family:var(--font)
+}
+.tab-icon{font-size:23px;transition:transform 0.15s}
+.tab-label{font-size:10px;font-weight:600;color:var(--gray4)}
+.tab-item.active .tab-label{color:var(--teal)}
+.tab-item.active .tab-icon{transform:scale(1.1)}
+
+/* ===== HOME SCREEN ===== */
+.home-screen{background:var(--gray1)}
+.home-hero{background:var(--white);margin-bottom:8px}
+.hero-img{width:100%;height:160px;object-fit:cover;background:linear-gradient(135deg,var(--teal),#0A9A91);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.hero-img-inner{width:100%;height:160px;object-fit:cover}
+.hero-progress-badge{
+  position:absolute;top:10px;left:10px;
+  background:var(--white);border-radius:20px;padding:4px 10px;
+  display:flex;align-items:center;gap:4px;
+  font-size:13px;font-weight:700;color:var(--green);
+  box-shadow:0 2px 8px rgba(0,0,0,0.15)
+}
+.hero-body{padding:12px 16px 14px}
+.hero-cat-name{font-size:17px;font-weight:800;color:var(--text);margin-bottom:2px}
+.hero-cat-sub{font-size:13px;color:var(--gray4);margin-bottom:10px}
+.hero-multibar{height:6px;border-radius:3px;overflow:hidden;display:flex;gap:2px;margin-bottom:4px}
+.hero-bar-seg{height:100%;border-radius:3px}
+.hero-bar-legend{display:flex;gap:12px}
+.bar-leg-item{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--gray4)}
+.bar-leg-dot{width:8px;height:8px;border-radius:50%}
+
+.cat-list-section{background:var(--white);border-radius:16px;margin:0 12px 10px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,0.06)}
+.cat-row{
+  display:flex;align-items:center;padding:14px 16px;
+  border-bottom:0.5px solid var(--gray2);cursor:pointer;
+  transition:background 0.15s
+}
+.cat-row:last-child{border-bottom:none}
+.cat-row:active{background:var(--gray1)}
+.cat-row-icon{
+  width:40px;height:40px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;flex-shrink:0;margin-right:12px
+}
+.cat-row-text{flex:1}
+.cat-row-name{font-size:15px;font-weight:700;color:var(--text)}
+.cat-row-sub{font-size:12px;color:var(--gray4);margin-top:1px}
+.cat-count-pill{
+  height:26px;min-width:36px;border-radius:13px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:800;padding:0 9px;flex-shrink:0
+}
+.cat-mini-bars{display:flex;gap:3px;margin-left:8px}
+.mini-bar{width:12px;height:20px;border-radius:3px}
+
+/* ===== TOPIC DETAIL ===== */
+.topic-hero{position:relative;height:180px;overflow:hidden}
+.topic-hero-img{width:100%;height:100%;object-fit:cover;background:linear-gradient(135deg,#2C3E50,#4CA1AF)}
+.topic-hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0.1),rgba(0,0,0,0.4))}
+.topic-hero-badge{
+  position:absolute;top:12px;left:12px;
+  background:rgba(255,255,255,0.95);border-radius:20px;
+  padding:4px 10px;font-size:13px;font-weight:700;
+  display:flex;align-items:center;gap:4px
+}
+.topic-hero-info{position:absolute;bottom:12px;left:16px;right:16px}
+.topic-hero-title{color:#fff;font-size:18px;font-weight:800}
+.topic-hero-sub{color:rgba(255,255,255,0.8);font-size:13px}
+.topic-multibar{height:5px;border-radius:3px;overflow:hidden;display:flex;gap:1px;margin:10px 16px 0}
+
+.learn-mode-list{background:var(--white);margin:12px;border-radius:16px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,0.06)}
+.learn-mode-row{
+  display:flex;align-items:center;padding:14px 16px;
+  border-bottom:0.5px solid var(--gray2);cursor:pointer;transition:background 0.15s
+}
+.learn-mode-row:last-child{border-bottom:none}
+.learn-mode-row:active{background:var(--gray1)}
+.learn-mode-icon{width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;margin-right:12px}
+.learn-mode-label{flex:1;font-size:15px;color:var(--text);line-height:1.3}
+.learn-mode-count{
+  height:28px;min-width:40px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:800;padding:0 10px;flex-shrink:0
+}
+.chevron{color:var(--gray3);font-size:16px;margin-left:6px}
+
+/* ===== QUESTION SCREEN ===== */
+.q-screen{background:var(--white);min-height:100%}
+.q-header{
+  display:flex;align-items:center;padding:10px 16px 10px;
+  border-bottom:0.5px solid var(--gray2);background:var(--white)
+}
+.q-cat-avatar{
+  width:38px;height:38px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;flex-shrink:0;margin-right:10px
+}
+.q-header-text{flex:1}
+.q-header-cat{font-size:15px;font-weight:800;color:var(--text)}
+.q-header-num{font-size:12px;color:var(--gray4)}
+.q-star{font-size:22px;cursor:pointer;color:var(--gray3);transition:color 0.2s}
+.q-star.active{color:#FFD60A}
+
+.q-image-wrap{width:100%;height:190px;overflow:hidden;background:#1C1C1E;position:relative}
+.q-image-wrap img{width:100%;height:100%;object-fit:cover}
+.q-no-image{
+  width:100%;height:190px;background:var(--gray1);
+  display:flex;align-items:center;justify-content:center;
+  font-size:48px
+}
+.q-pts{
+  position:absolute;top:8px;right:8px;
+  background:var(--teal);color:#fff;
+  border-radius:10px;padding:3px 9px;
+  font-size:12px;font-weight:800
+}
+
+.q-body{padding:14px 16px}
+.q-text{font-size:15px;font-weight:700;color:var(--text);line-height:1.5;margin-bottom:16px}
+.q-text[dir=rtl]{text-align:right}
+
+/* Toggle answers */
+.toggle-list{display:flex;flex-direction:column;gap:0}
+.toggle-row{
+  display:flex;align-items:flex-start;padding:12px 16px;
+  border-top:0.5px solid var(--gray2);cursor:pointer;transition:background 0.15s
+}
+.toggle-row:active{background:var(--gray1)}
+.toggle-wrap{flex-shrink:0;margin-right:14px;margin-top:2px}
+.toggle{
+  width:44px;height:26px;border-radius:13px;background:var(--gray3);
+  position:relative;cursor:pointer;transition:background 0.25s;flex-shrink:0
+}
+.toggle::after{
+  content:'';position:absolute;
+  top:3px;left:3px;
+  width:20px;height:20px;border-radius:50%;
+  background:#fff;box-shadow:0 1px 4px rgba(0,0,0,0.3);
+  transition:transform 0.25s
+}
+.toggle.on{background:var(--teal)}
+.toggle.on::after{transform:translateX(18px)}
+.toggle.correct{background:var(--teal)}
+.toggle.correct::after{transform:translateX(18px)}
+.toggle.wrong-on{background:var(--orange)}
+.toggle.wrong-on::after{transform:translateX(18px)}
+.toggle-text{flex:1;font-size:14px;color:var(--text);line-height:1.5}
+.toggle-text[dir=rtl]{text-align:right}
+.toggle-truth{
+  font-size:12px;font-weight:600;color:var(--blue);
+  margin-top:4px;display:flex;align-items:center;gap:4px
+}
+
+/* Result banner */
+.result-banner{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 16px;font-size:16px;font-weight:800
+}
+.result-banner.richtig{background:var(--teal);color:#fff}
+.result-banner.falsch{background:var(--orange);color:#fff}
+
+/* Explanation box */
+.explanation-box{
+  margin:12px 16px 16px;padding:14px;
+  background:#F5F0FF;border-radius:12px;
+  border-left:4px solid #A259FF;
+  font-size:13px;color:var(--text2);line-height:1.6
+}
+.explanation-box[dir=rtl]{border-left:none;border-right:4px solid #A259FF;text-align:right}
+.explanation-label{font-size:12px;font-weight:700;color:#A259FF;margin-bottom:6px;display:flex;align-items:center;gap:4px}
+
+/* Translate button */
+.translate-btn{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  margin:8px 16px;padding:10px;border-radius:12px;
+  background:var(--gray1);border:1.5px solid var(--gray2);
+  font-size:13px;font-weight:700;color:var(--teal);cursor:pointer;
+  font-family:var(--font);transition:all 0.2s;width:calc(100% - 32px)
+}
+.translate-btn:active{background:var(--teal-light)}
+.translate-btn img{width:20px;height:14px;border-radius:2px;object-fit:cover}
+
+.ku-text{color:var(--text2);font-size:13px;line-height:1.8;margin-top:8px;padding:10px 14px;background:rgba(11,191,181,0.07);border-radius:10px;direction:rtl;text-align:right}
+
+/* Bottom action bar */
+.q-bottom{
+  position:sticky;bottom:0;background:var(--white);
+  border-top:0.5px solid var(--gray2);
+  display:flex;align-items:center;padding:12px 16px;gap:12px
+}
+.q-bottom-btn{
+  width:36px;height:36px;border-radius:18px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;cursor:pointer;border:none;background:none
+}
+.q-spacer{flex:1}
+.fertig-btn{
+  padding:10px 24px;border-radius:20px;
+  background:var(--white);border:1.5px solid var(--gray2);
+  font-size:15px;font-weight:700;color:var(--text);
+  cursor:pointer;font-family:var(--font);
+  display:flex;align-items:center;gap:6px;transition:all 0.2s
+}
+.fertig-btn:hover{background:var(--gray1)}
+.next-btn{
+  padding:10px 24px;border-radius:20px;
+  background:var(--teal);border:none;
+  font-size:15px;font-weight:700;color:#fff;
+  cursor:pointer;font-family:var(--font);transition:all 0.2s
+}
+
+/* ===== EXAM SCREEN ===== */
+.exam-setup{padding:20px;background:var(--white);min-height:100%}
+.exam-hero{
+  background:linear-gradient(135deg,var(--teal),#0A9A91);
+  border-radius:20px;padding:24px;margin-bottom:20px;color:#fff;
+  position:relative;overflow:hidden
+}
+.exam-hero-bg{position:absolute;right:-20px;top:-20px;font-size:80px;opacity:0.15}
+.exam-title{font-size:24px;font-weight:900;margin-bottom:4px}
+.exam-sub{font-size:14px;opacity:0.85;margin-bottom:16px}
+.exam-meta-row{display:flex;gap:12px}
+.exam-meta-box{background:rgba(255,255,255,0.2);border-radius:12px;padding:10px 14px;text-align:center;flex:1}
+.exam-meta-val{font-size:20px;font-weight:800}
+.exam-meta-label{font-size:11px;opacity:0.8;margin-top:2px}
+.start-exam-btn{
+  width:100%;padding:16px;border-radius:16px;
+  background:var(--teal);color:#fff;
+  font-size:17px;font-weight:800;border:none;cursor:pointer;font-family:var(--font)
+}
+
+.exam-active{background:var(--white);min-height:100%}
+.exam-top{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 16px;border-bottom:0.5px solid var(--gray2)
+}
+.exam-timer{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+.exam-timer.warn{color:var(--red)}
+.exam-q-num{font-size:14px;color:var(--gray4)}
+.exam-progress-wrap{height:4px;background:var(--gray2)}
+.exam-progress-fill{height:100%;background:var(--teal);transition:width 0.3s}
+
+/* Q number grid */
+.q-grid{
+  display:flex;flex-wrap:nowrap;overflow-x:auto;padding:8px 12px;
+  gap:6px;background:var(--white);border-bottom:0.5px solid var(--gray2)
+}
+.q-grid::-webkit-scrollbar{display:none}
+.q-grid-num{
+  width:30px;height:30px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;flex-shrink:0;cursor:pointer;transition:all 0.15s
+}
+.q-grid-num.current{background:var(--teal);color:#fff}
+.q-grid-num.correct{background:#D1F5EA;color:#0A7A5A}
+.q-grid-num.wrong{background:#FFE5E0;color:#CC2200}
+.q-grid-num.unanswered{background:var(--gray1);color:var(--gray4)}
+
+/* ===== EXAM RESULT ===== */
+.exam-result{padding:20px;background:var(--white);min-height:100%}
+.result-hero{
+  border-radius:20px;padding:24px;margin-bottom:16px;text-align:center;
+  display:flex;flex-direction:column;align-items:center
+}
+.result-hero.pass{background:linear-gradient(135deg,#E8FFF5,#D0F5E8)}
+.result-hero.fail{background:linear-gradient(135deg,#FFF5E8,#FFE8D0)}
+.result-emoji{font-size:56px;margin-bottom:8px}
+.result-verdict{font-size:24px;font-weight:900;margin-bottom:4px}
+.result-verdict.pass{color:var(--green)}
+.result-verdict.fail{color:var(--orange)}
+.result-sub{font-size:14px;color:var(--gray4)}
+.result-stats-row{display:flex;gap:10px;margin-bottom:16px}
+.result-stat{
+  flex:1;background:var(--gray1);border-radius:14px;padding:14px;text-align:center
+}
+.result-stat-val{font-size:22px;font-weight:800;color:var(--text)}
+.result-stat-label{font-size:11px;color:var(--gray4);margin-top:2px}
+
+/* Q result grid */
+.result-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.result-grid-item{
+  border-radius:10px;overflow:hidden;position:relative;
+  aspect-ratio:1;background:var(--gray1);cursor:pointer
+}
+.result-grid-item img{width:100%;height:100%;object-fit:cover}
+.result-grid-overlay{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:3px 4px;font-size:10px;font-weight:700;
+  display:flex;align-items:center;gap:2px
+}
+.overlay-correct{background:var(--teal);color:#fff}
+.overlay-wrong{background:var(--orange);color:#fff}
+.overlay-num{position:absolute;top:3px;left:3px;background:rgba(0,0,0,0.5);color:#fff;font-size:10px;font-weight:700;border-radius:4px;padding:1px 4px}
+
+/* ===== STATS SCREEN ===== */
+.stats-screen{background:var(--gray1);min-height:100%}
+.stats-summary{background:var(--white);margin-bottom:8px;padding:20px 16px}
+.stats-title{font-size:20px;font-weight:800;margin-bottom:16px}
+.gauge-row{display:flex;justify-content:space-around;margin-bottom:8px}
+.gauge-wrap{display:flex;flex-direction:column;align-items:center;gap:6px}
+.gauge-svg{width:90px;height:55px}
+.gauge-val{font-size:16px;font-weight:800}
+.gauge-label{font-size:11px;color:var(--gray4);text-align:center;max-width:80px;line-height:1.3}
+.gauge-legend{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--gray4)}
+.gauge-dot{width:8px;height:8px;border-radius:2px;flex-shrink:0}
+
+.stats-cats{background:var(--white);margin:0 12px 10px;border-radius:16px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,0.06)}
+.stats-cat-row{margin-bottom:12px}
+.stats-cat-header{display:flex;justify-content:space-between;margin-bottom:5px}
+.stats-cat-name{font-size:13px;font-weight:700;color:var(--text)}
+.stats-cat-nums{font-size:12px;color:var(--gray4)}
+.stats-cat-track{height:6px;border-radius:3px;background:var(--gray2);overflow:hidden}
+.stats-cat-fill{height:100%;border-radius:3px}
+
+/* ===== SAVED SCREEN ===== */
+.saved-screen{background:var(--gray1);min-height:100%}
+.saved-count{padding:12px 16px;font-size:14px;color:var(--gray4);font-weight:600}
+.saved-card{
+  background:var(--white);margin:0 12px 10px;border-radius:16px;
+  overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,0.06)
+}
+.saved-card-img{width:100%;height:100px;object-fit:cover;background:var(--gray1)}
+.saved-card-body{padding:12px 14px}
+.saved-cat-chip{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;margin-bottom:8px
+}
+.saved-q-text{font-size:14px;font-weight:700;color:var(--text);line-height:1.5;margin-bottom:8px}
+.saved-answers{display:flex;flex-direction:column;gap:4px}
+.saved-ans-row{
+  padding:8px 10px;border-radius:8px;font-size:12px;
+  display:flex;align-items:center;gap:6px
+}
+.saved-ans-correct{background:#E8FFF5;color:#0A7A5A;font-weight:600}
+.saved-ans-wrong{background:var(--gray1);color:var(--gray4)}
+
+/* Animations */
+@keyframes slideUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes popIn{from{transform:scale(0.9);opacity:0}to{transform:scale(1);opacity:1}}
+.screen-enter{animation:slideUp 0.22s ease}
+.pop-in{animation:popIn 0.2s ease}
+
+/* Loading spinner */
+.spinner{
+  width:18px;height:18px;border:2.5px solid rgba(11,191,181,0.3);
+  border-top-color:var(--teal);border-radius:50%;
+  animation:spin 0.7s linear infinite;display:inline-block
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Utility */
+.hidden{display:none!important}
+.section-header{
+  font-size:13px;font-weight:700;color:var(--gray4);
+  letter-spacing:0.4px;text-transform:uppercase;
+  padding:14px 16px 6px
+}
+</style>
+</head>
+<body>
+<div class="phone-wrap">
+<div class="phone-shell">
+
+  <!-- Status Bar -->
+  <div class="status">
+    <span class="status-time">9:41</span>
+    <div class="status-icons">
+      <svg viewBox="0 0 17 12"><rect x="0" y="3" width="3" height="9" rx="1"/><rect x="4.5" y="2" width="3" height="10" rx="1"/><rect x="9" y="0.5" width="3" height="11.5" rx="1"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg>
+      <svg viewBox="0 0 16 12" width="16" height="12" fill="currentColor"><path d="M8 2.4C5.6 2.4 3.4 3.4 1.8 5L0 3.2C2.2 1.2 5 0 8 0s5.8 1.2 8 3.2L14.2 5C12.6 3.4 10.4 2.4 8 2.4z"/><path d="M8 6.4c-1.5 0-2.8.6-3.8 1.5L2.4 6C3.8 4.8 5.8 4 8 4s4.2.8 5.6 2L11.8 7.9C10.8 7 9.5 6.4 8 6.4z"/><circle cx="8" cy="11" r="1.5"/></svg>
+      <svg viewBox="0 0 25 12" width="25" height="12"><rect x="0" y="1" width="22" height="10" rx="2.5" stroke="currentColor" stroke-width="1.2" fill="none"/><rect x="1.5" y="2.5" width="16" height="7" rx="1.5" fill="currentColor"/><rect x="23" y="3.5" width="2" height="5" rx="1" fill="currentColor" opacity="0.5"/></svg>
+    </div>
+  </div>
+
+  <!-- Nav Header -->
+  <div class="nav-header" id="navHeader">
+    <button class="nav-back hidden" id="navBack" onclick="goBack()">
+      <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <span class="nav-title" id="navTitle">Führerschein</span>
+    <div class="nav-right" id="navRight">
+      <div class="lang-toggle">
+        <button class="lang-btn active" id="btnDE" onclick="setLang('de')">🇩🇪 DE</button>
+        <button class="lang-btn" id="btnKU" onclick="setLang('ku')">
+          <img src="data:image/webp;base64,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" alt="KU"/> KU
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- App Content -->
+  <div class="app-content" id="appContent">
+
+    <!-- ======= HOME SCREEN ======= -->
+    <div id="screen-home" class="home-screen screen-enter">
+      <div class="section-header" id="sh-all" data-de="ALLE KATEGORIEN" data-ku="هەموو بابەتەکان">ALLE KATEGORIEN</div>
+      <div class="cat-list-section" id="catListMain"></div>
+      <div style="height:16px"></div>
+    </div>
+
+    <!-- ======= TOPIC DETAIL ======= -->
+    <div id="screen-topic" class="hidden">
+      <div class="topic-hero" id="topicHero">
+        <img id="topicHeroImg" class="topic-hero-img" src="" alt=""/>
+        <div class="topic-hero-overlay"></div>
+        <div class="topic-hero-badge" id="topicBadge">
+          <span style="color:var(--green)">↑</span>
+          <span id="topicBadgePct" style="color:var(--green)"></span>
+        </div>
+        <div class="topic-hero-info">
+          <div class="topic-hero-title" id="topicHeroTitle"></div>
+          <div class="topic-hero-sub" id="topicHeroSub"></div>
+        </div>
+      </div>
+      <div class="topic-multibar" id="topicMultibar"></div>
+      <div class="learn-mode-list" id="learnModeList"></div>
+      <div style="height:16px"></div>
+    </div>
+
+    <!-- ======= QUESTION SCREEN ======= -->
+    <div id="screen-question" class="q-screen hidden">
+      <div class="q-header">
+        <div class="q-cat-avatar" id="qCatAvatar"></div>
+        <div class="q-header-text">
+          <div class="q-header-cat" id="qCatName"></div>
+          <div class="q-header-num" id="qHeaderNum">Frage 1 | 20</div>
+        </div>
+        <span class="q-star" id="qStar" onclick="toggleStar()">☆</span>
+      </div>
+
+      <div id="qImageWrap">
+        <div class="q-no-image" id="qNoImage">🚗</div>
+        <div class="q-image-wrap hidden" id="qImgContainer">
+          <img id="qImg" src="" alt="" onerror="this.parentElement.classList.add('hidden');document.getElementById('qNoImage').classList.remove('hidden')"/>
+          <div class="q-pts" id="qPts">4 Pkt</div>
+        </div>
+      </div>
+
+      <div class="q-body">
+        <div class="q-text" id="qText"></div>
+        <button class="translate-btn" id="translateBtn" onclick="translateQuestion()">
+          <img src="data:image/webp;base64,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" alt="KU"/>
+          <span id="translateBtnLabel">کوردیکردن (Sorani)</span>
+          <span id="translateSpinner" class="spinner hidden"></span>
+        </button>
+        <div class="ku-text hidden" id="kuTranslation"></div>
+        <div class="toggle-list" id="toggleList"></div>
+        <div class="explanation-box hidden" id="explanationBox">
+          <div class="explanation-label">💡 <span id="expLabel">Erklärung</span></div>
+          <div id="expText"></div>
+          <div class="ku-text hidden" id="kuExplanation"></div>
+        </div>
+      </div>
+      <div class="q-bottom" id="qBottom">
+        <button class="q-bottom-btn" onclick="goBack()">←</button>
+        <button class="q-bottom-btn" onclick="showHint()">?</button>
+        <div class="q-spacer"></div>
+        <button class="next-btn hidden" id="fertigBtn" onclick="nextQuestion()">Fertig ✓</button>
+      </div>
+    </div>
+
+    <!-- ======= EXAM SCREEN ======= -->
+    <div id="screen-exam" class="hidden">
+      <div id="examSetup" class="exam-setup">
+        <div class="exam-hero">
+          <div class="exam-hero-bg">📝</div>
+          <div class="exam-title" id="examSetupTitle">Theorieprüfung</div>
+          <div class="exam-sub" id="examSetupSub">Simuliere die echte Prüfung</div>
+          <div class="exam-meta-row">
+            <div class="exam-meta-box"><div class="exam-meta-val">30</div><div class="exam-meta-label" id="em1">Fragen</div></div>
+            <div class="exam-meta-box"><div class="exam-meta-val">45</div><div class="exam-meta-label" id="em2">Minuten</div></div>
+            <div class="exam-meta-box"><div class="exam-meta-val">10</div><div class="exam-meta-label" id="em3">Max. Fehler</div></div>
+          </div>
+        </div>
+        <button class="start-exam-btn" id="startExamBtn" onclick="startExam()">Prüfung starten 🚀</button>
+      </div>
+
+      <div id="examActive" class="exam-active hidden">
+        <div class="exam-top">
+          <span class="exam-timer" id="examTimer">45:00</span>
+          <span class="exam-q-num" id="examQNum">1 / 30</span>
+          <span class="exam-cat-chip" id="examCatChip"></span>
+        </div>
+        <div class="exam-progress-wrap"><div class="exam-progress-fill" id="examProgressFill" style="width:0%"></div></div>
+        <div class="q-grid" id="examQGrid"></div>
+        <div id="examQBody"></div>
+      </div>
+
+      <div id="examResult" class="exam-result hidden">
+        <div class="result-hero" id="resultHero">
+          <div class="result-emoji" id="resultEmoji">🎉</div>
+          <div class="result-verdict" id="resultVerdict">Bestanden!</div>
+          <div class="result-sub" id="resultSub"></div>
+        </div>
+        <div class="result-stats-row" id="resultStatsRow"></div>
+        <div class="section-header" id="resultsGridLabel" data-de="ALLE FRAGEN" data-ku="هەموو پرسیارەکان">ALLE FRAGEN</div>
+        <div class="result-grid" id="resultGrid"></div>
+        <div style="display:flex;flex-direction:column;gap:10px;padding:0 12px 20px">
+          <button class="next-btn" onclick="showExamSetup()" style="padding:14px;border-radius:14px;font-size:15px">🔄 <span id="tryAgainLabel">Nochmal versuchen</span></button>
+          <button onclick="setTab('home')" style="padding:14px;border-radius:14px;font-size:15px;font-weight:700;background:var(--gray1);border:none;cursor:pointer;font-family:var(--font)">↩ <span id="backMenuLabel">Zurück zum Menü</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======= STATS SCREEN ======= -->
+    <div id="screen-stats" class="stats-screen hidden">
+      <div class="stats-summary">
+        <div class="stats-title" id="statsTitle" data-de="Meine Statistik" data-ku="ئامارەکانم">Meine Statistik</div>
+        <div class="gauge-row" id="gaugeRow"></div>
+      </div>
+      <div class="section-header" id="statsByCatLabel" data-de="NACH KATEGORIE" data-ku="بە بابەت">NACH KATEGORIE</div>
+      <div class="stats-cats" id="statsCats"></div>
+      <div style="height:16px"></div>
+    </div>
+
+    <!-- ======= SAVED SCREEN ======= -->
+    <div id="screen-saved" class="saved-screen hidden">
+      <div class="saved-count" id="savedCount">0 gespeicherte Fragen</div>
+      <div id="savedList"></div>
+      <div style="height:16px"></div>
+    </div>
+
+  </div><!-- /app-content -->
+
+  <!-- Bottom Tab Bar -->
+  <div class="tab-bar">
+    <button class="tab-item active" id="tab-home" onclick="setTab('home')">
+      <span class="tab-icon">🏠</span>
+      <span class="tab-label" data-de="Home" data-ku="ماڵ">Home</span>
+    </button>
+    <button class="tab-item" id="tab-topic" onclick="setTab('topic')">
+      <span class="tab-icon">📚</span>
+      <span class="tab-label" data-de="Lernen" data-ku="فێربوون">Lernen</span>
+    </button>
+    <button class="tab-item" id="tab-exam" onclick="setTab('exam')">
+      <span class="tab-icon">📝</span>
+      <span class="tab-label" data-de="Prüfung" data-ku="تاقیکردن">Prüfung</span>
+    </button>
+    <button class="tab-item" id="tab-stats" onclick="setTab('stats')">
+      <span class="tab-icon">📊</span>
+      <span class="tab-label" data-de="Statistik" data-ku="ئامار">Statistik</span>
+    </button>
+    <button class="tab-item" id="tab-saved" onclick="setTab('saved')">
+      <span class="tab-icon">⭐</span>
+      <span class="tab-label" data-de="Gespeichert" data-ku="پاراستوو">Gespeichert</span>
+    </button>
+  </div>
+
+</div><!-- /phone-shell -->
+</div><!-- /phone-wrap -->
+
+<script>
+const FLAG_SRC = "data:image/webp;base64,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";
+const QUESTIONS = [{"id": "2.4.41-103", "cat": "Gefahrenlehre", "catColor": "#e74c3c", "catIcon": "⚠️", "points": 4, "img": "https://www.fahren-lernen.de/wp-content/uploads/2014/01/2-4-41-103.jpg", "hasVideo": false, "de": "Was ist in dieser Situation richtig? Warnblinklicht an", "answers_de": ["Auf beiden Fahrstreifen darf höchstens mit Schrittgeschwindigkeit an dem Bus vorbeigefahren werden", "Die Fahrzeuge auf dem linken Fahrstreifen dürfen ohne besondere Vorsicht an dem Bus vorbeifahren", "Auf beiden Fahrstreifen muss angehalten werden, wenn sonst Fahrgäste gefährdet würden"], "correct": [0, 2], "multi": true, "explanation_de": "Zum Schutz der ein- und aussteigenden Fahrgäste an Linienbussen, die mit eingeschaltetem Warnblinker an der Haltestelle stehen, darf in beiden Fahrtrichtungen nur mit Schrittgeschwindigkeit vorbeigefahren werden."}, {"id": "2.1.01-001", "cat": "Vorfahrt", "catColor": "#f39c12", "catIcon": "🚦", "points": 4, "img": "https://www.fuehrerscheintest.de/wp-content/uploads/fragen/2_1_01_001.jpg", "hasVideo": false, "de": "Wer muss warten?", "answers_de": ["Ich", "Der blaue PKW", "Der LKW"], "correct": [0], "multi": false, "explanation_de": "Rechts vor links gilt an dieser Kreuzung. Das Fahrzeug von rechts hat Vorfahrt."}, {"id": "1.1.01-001", "cat": "Grundstoff", "catColor": "#3498db", "catIcon": "📖", "points": 3, "img": null, "hasVideo": false, "de": "Welche Höchstgeschwindigkeit gilt allgemein innerhalb geschlossener Ortschaften?", "answers_de": ["30 km/h", "50 km/h", "70 km/h"], "correct": [1], "multi": false, "explanation_de": "Innerhalb geschlossener Ortschaften gilt eine allgemeine Höchstgeschwindigkeit von 50 km/h, sofern keine andere Regelung durch Verkehrszeichen angeordnet ist."}, {"id": "1.1.07-010", "cat": "Grundstoff", "catColor": "#3498db", "catIcon": "📖", "points": 4, "img": null, "hasVideo": false, "de": "Wie weit müssen Sie mindestens von einem Haltestellenschild entfernt halten?", "answers_de": ["5 m", "10 m", "15 m"], "correct": [2], "multi": false, "explanation_de": "Vor und hinter einem Haltestellenschild ist das Halten innerhalb von 15 m verboten, damit Busse und Straßenbahnen ungehindert halten können."}, {"id": "2.2.01-001", "cat": "Verhalten im Verkehr", "catColor": "#27ae60", "catIcon": "🚗", "points": 3, "img": "https://www.fuehrerscheintest.de/wp-content/uploads/fragen/2_2_01_001.jpg", "hasVideo": false, "de": "Was müssen Sie beachten?", "answers_de": ["Der Radfahrer hat Vorfahrt, weil er von rechts kommt", "Ich habe Vorfahrt und muss nicht bremsen", "Ich muss dem Radfahrer die Vorfahrt gewähren"], "correct": [0, 2], "multi": true, "explanation_de": "Radfahrer auf dem Radweg haben dieselben Vorfahrtsrechte wie Fahrzeuge auf der Fahrbahn."}, {"id": "1.3.41-006", "cat": "Alkohol & Drogen", "catColor": "#e74c3c", "catIcon": "🍺", "points": 5, "img": null, "hasVideo": false, "de": "Ab welchem Promillewert ist die Teilnahme am Straßenverkehr für alle Kraftfahrer generell verboten?", "answers_de": ["0,3 Promille", "0,5 Promille", "1,1 Promille"], "correct": [1], "multi": false, "explanation_de": "Ab 0,5 Promille ist das Führen eines Kraftfahrzeugs verboten. Bei 0,3 Promille gilt es als Ordnungswidrigkeit wenn Ausfallerscheinungen vorliegen."}, {"id": "2.4.01-001", "cat": "Gefahrenlehre", "catColor": "#e74c3c", "catIcon": "⚠️", "points": 4, "img": "https://www.fuehrerscheintest.de/wp-content/uploads/fragen/2_4_01_001.jpg", "hasVideo": false, "de": "Womit müssen Sie rechnen?", "answers_de": ["Mit einem entgegenkommenden Fahrzeug auf meiner Fahrspur", "Mit Kindern, die auf die Straße laufen", "Mit Gegenverkehr auf der linken Fahrbahnseite"], "correct": [0, 1], "multi": true, "explanation_de": "In dieser Situation müssen Sie mit Kindern rechnen, die zwischen geparkten Fahrzeugen auf die Straße laufen, sowie mit Gegenverkehr."}, {"id": "1.2.01-001", "cat": "Verkehrszeichen", "catColor": "#9b59b6", "catIcon": "🚧", "points": 3, "img": "https://www.fuehrerscheintest.de/wp-content/uploads/fragen/1_2_01_001.jpg", "hasVideo": false, "de": "Was bedeutet dieses Zeichen?", "answers_de": ["Einfahrt in eine Einbahnstraße", "Einfahrt verboten (Verbot der Einfahrt)", "Ende einer Einbahnstraße"], "correct": [1], "multi": false, "explanation_de": "Das runde rote Schild mit weißem Balken bedeutet 'Einfahrt verboten'. Es gilt für alle Fahrzeuge."}, {"id": "1.4.01-001", "cat": "Technik", "catColor": "#1abc9c", "catIcon": "🔧", "points": 2, "img": null, "hasVideo": false, "de": "Welche Folgen kann ein zu niedriger Reifenluftdruck haben?", "answers_de": ["Verkürzter Bremsweg", "Erhöhter Reifenverschleiß und erhöhter Kraftstoffverbrauch", "Verbesserte Fahrstabilität"], "correct": [1], "multi": false, "explanation_de": "Ein zu niedriger Reifenluftdruck führt zu erhöhtem Verschleiß, höherem Kraftstoffverbrauch und schlechterem Fahrverhalten."}, {"id": "1.1.02-015", "cat": "Grundstoff", "catColor": "#3498db", "catIcon": "📖", "points": 3, "img": null, "hasVideo": false, "de": "Wie groß ist der Mindest-Sicherheitsabstand bei einer Geschwindigkeit von 100 km/h?", "answers_de": ["25 Meter", "50 Meter", "75 Meter"], "correct": [1], "multi": false, "explanation_de": "Als Faustregel gilt: halber Tachowert in Metern. Bei 100 km/h sind das mindestens 50 Meter Sicherheitsabstand."}, {"id": "2.1.03-001", "cat": "Vorfahrt", "catColor": "#f39c12", "catIcon": "🚦", "points": 4, "img": "https://www.fuehrerscheintest.de/wp-content/uploads/fragen/2_1_03_001.jpg", "hasVideo": false, "de": "Welche Reihenfolge ist richtig?", "answers_de": ["1. Ich, 2. Roter PKW, 3. Grüner PKW", "1. Roter PKW, 2. Ich, 3. Grüner PKW", "1. Grüner PKW, 2. Roter PKW, 3. Ich"], "correct": [0], "multi": false, "explanation_de": "An dieser Kreuzung gilt rechts vor links. Beachten Sie die Reihenfolge der ankommenden Fahrzeuge."}, {"id": "1.1.08-003", "cat": "Grundstoff", "catColor": "#3498db", "catIcon": "📖", "points": 4, "img": null, "hasVideo": false, "de": "Wo dürfen Sie nicht überholen?", "answers_de": ["Auf Autobahnen", "An unübersichtlichen Stellen und Kurven", "Bei dichtem Verkehr auf der Autobahn"], "correct": [1], "multi": false, "explanation_de": "Das Überholen ist an unübersichtlichen Stellen, in Kurven, bei Kuppen und auf Bahnübergängen verboten."}, {"id": "1.3.01-005", "cat": "Umwelt", "catColor": "#27ae60", "catIcon": "🌿", "points": 2, "img": null, "hasVideo": false, "de": "Wie können Sie als Kraftfahrer die Umweltbelastung verringern?", "answers_de": ["Durch vorausschauendes und gleichmäßiges Fahren", "Durch häufiges Beschleunigen und Bremsen", "Durch Fahren mit niedrigen Gängen bei hoher Drehzahl"], "correct": [0], "multi": false, "explanation_de": "Vorausschauendes Fahren spart Kraftstoff und reduziert Schadstoffemissionen erheblich."}, {"id": "2.4.51-001", "cat": "Gefahrenlehre", "catColor": "#e74c3c", "catIcon": "⚠️", "points": 4, "img": "https://www.fuehrerscheintest.de/wp-content/uploads/fragen/2_4_51_001.jpg", "hasVideo": false, "de": "Was ist in dieser Situation zu beachten?", "answers_de": ["Die Straßenbahn hat Vorrang", "Ich darf vor der Straßenbahn einfahren", "Fußgänger müssen warten"], "correct": [0], "multi": false, "explanation_de": "Straßenbahnen haben generell Vorrang. Sie dürfen eine Straßenbahn nie schneiden oder ihr Vorfahrt nehmen."}, {"id": "1.1.09-001", "cat": "Grundstoff", "catColor": "#3498db", "catIcon": "📖", "points": 3, "img": null, "hasVideo": false, "de": "Wie verhalten Sie sich bei einem Unfall mit Verletzten?", "answers_de": ["Ich fahre weiter, da andere helfen werden", "Ich sichere die Unfallstelle ab, leiste erste Hilfe und rufe den Notruf", "Ich mache Fotos und informiere die Polizei per SMS"], "correct": [1], "multi": false, "explanation_de": "Bei einem Unfall mit Verletzten müssen Sie sofort die Unfallstelle absichern, erste Hilfe leisten und den Notruf 112 verständigen."}, {"id": "1.2.11-001", "cat": "Verkehrszeichen", "catColor": "#9b59b6", "catIcon": "🚧", "points": 2, "img": "https://www.fuehrerscheintest.de/wp-content/uploads/fragen/1_2_11_001.jpg", "hasVideo": false, "de": "Was bedeutet dieses Zeichen für Sie?", "answers_de": ["Ich muss bremsen und warten falls nötig", "Ich darf ohne anzuhalten weiterfahren", "Ich muss auf jeden Fall anhalten"], "correct": [2], "multi": false, "explanation_de": "Das Stoppschild (Zeichen 206) verpflichtet zum Anhalten an der Haltlinie. Danach Vorfahrt gewähren."}, {"id": "2.3.01-001", "cat": "Autobahn", "catColor": "#2980b9", "catIcon": "🛣️", "points": 3, "img": null, "hasVideo": false, "de": "Was gilt auf der Autobahn?", "answers_de": ["Mindestgeschwindigkeit 80 km/h, Überholverbot für LKW", "Rechtsfahrgebot, Überholverbot rechts, Mindestgeschwindigkeit 60 km/h", "Keine Mindestgeschwindigkeit, freie Fahrspurwahl"], "correct": [1], "multi": false, "explanation_de": "Auf der Autobahn gilt: Rechts fahren, nicht rechts überholen, und Fahrzeuge müssen mindestens 60 km/h fahren können."}, {"id": "1.1.04-001", "cat": "Grundstoff", "catColor": "#3498db", "catIcon": "📖", "points": 3, "img": null, "hasVideo": false, "de": "Für welchen Zeitraum gilt der Führerschein auf Probe?", "answers_de": ["1 Jahr", "2 Jahre", "4 Jahre"], "correct": [1], "multi": false, "explanation_de": "Der Führerschein auf Probe gilt 2 Jahre. In dieser Zeit gelten besondere Regelungen, z.B. 0,0 Promille-Grenze."}, {"id": "2.4.42-001", "cat": "Gefahrenlehre", "catColor": "#e74c3c", "catIcon": "⚠️", "points": 5, "img": "https://www.fuehrerscheintest.de/wp-content/uploads/fragen/2_4_42_001.jpg", "hasVideo": false, "de": "Was ist richtig?", "answers_de": ["Ich muss den LKW durchfahren lassen", "Ich kann gleichzeitig mit dem LKW fahren", "Ich habe Vorfahrt"], "correct": [0], "multi": false, "explanation_de": "In dieser Situation müssen Sie dem LKW die Durchfahrt ermöglichen."}, {"id": "1.3.21-001", "cat": "Erste Hilfe", "catColor": "#c0392b", "catIcon": "🏥", "points": 5, "img": null, "hasVideo": false, "de": "Wie lautet die Notrufnummer in Deutschland?", "answers_de": ["110", "112", "118"], "correct": [1], "multi": false, "explanation_de": "Die allgemeine Notrufnummer in Deutschland und Europa lautet 112. Unter 110 erreichen Sie die Polizei."}];
+const CATEGORIES = [{"name": "Grundstoff", "nameKu": "بنچینەی زانیاری", "color": "#3498db", "icon": "📖", "total": 160, "correct": 63, "wrong": 43, "unanswered": 54}, {"name": "Gefahrenlehre", "nameKu": "زانستی مەترسی", "color": "#e74c3c", "icon": "⚠️", "total": 97, "correct": 29, "wrong": 38, "unanswered": 30}, {"name": "Verkehrszeichen", "nameKu": "نیشانەی ترافیک", "color": "#9b59b6", "icon": "🚧", "total": 65, "correct": 40, "wrong": 12, "unanswered": 13}, {"name": "Vorfahrt", "nameKu": "مافی پێشگەیشتن", "color": "#f39c12", "icon": "🚦", "total": 48, "correct": 31, "wrong": 10, "unanswered": 7}, {"name": "Verhalten im Verkehr", "nameKu": "ڕەفتار لە ترافیکدا", "color": "#27ae60", "icon": "🚗", "total": 120, "correct": 55, "wrong": 30, "unanswered": 35}, {"name": "Autobahn", "nameKu": "ئۆتۆبان", "color": "#2980b9", "icon": "🛣️", "total": 40, "correct": 22, "wrong": 8, "unanswered": 10}, {"name": "Umwelt", "nameKu": "ژینگە", "color": "#1abc9c", "icon": "🌿", "total": 35, "correct": 20, "wrong": 5, "unanswered": 10}, {"name": "Erste Hilfe", "nameKu": "یارمەتی یەکەم", "color": "#c0392b", "icon": "🏥", "total": 25, "correct": 15, "wrong": 5, "unanswered": 5}, {"name": "Alkohol & Drogen", "nameKu": "ئەلکۆل و دەرمان", "color": "#8e44ad", "icon": "🍺", "total": 30, "correct": 10, "wrong": 15, "unanswered": 5}, {"name": "Technik", "nameKu": "تەکنیک", "color": "#16a085", "icon": "🔧", "total": 80, "correct": 45, "wrong": 20, "unanswered": 15}];
+
+let currentLang = 'de';
+let currentTab = 'home';
+let currentCatIndex = 0;
+let currentQIndex = 0;
+let currentQList = [];
+let answered = {};
+let bookmarks = new Set([0,3,9,14]);
+let examQuestions = [];
+let examAnswers = {};
+let examIndex = 0;
+let examTimer = null;
+let examTimeLeft = 45 * 60;
+let examStarted = false;
+let navStack = [];
+
+const L = {
+  home: {de:'Home', ku:'ماڵ'},
+  learn: {de:'Lernen', ku:'فێربوون'},
+  exam: {de:'Prüfung', ku:'تاقیکردن'},
+  stats: {de:'Statistik', ku:'ئامار'},
+  saved: {de:'Gespeichert', ku:'پاراستوو'},
+  question: {de:'Frage', ku:'پرسیار'},
+  explanation: {de:'Erklärung', ku:'ڕوونکردنەوە'},
+  correct: {de:'Richtig ✓', ku:'ڕاست ✓'},
+  wrong: {de:'Falsch ✗', ku:'هەڵە ✗'},
+  fertig: {de:'Fertig ✓', ku:'تەواو ✓'},
+  next: {de:'Weiter →', ku:'دواتر →'},
+  true: {de:'Diese Aussage ist wahr.', ku:'ئەم بیانووە ڕاستە.'},
+  false: {de:'Diese Aussage ist nicht wahr.', ku:'ئەم بیانووە ڕاست نیە.'},
+  allQ: {de:'Alle Fragen lernen', ku:'هەموو پرسیارەکان فێربە'},
+  wrongQ: {de:'Falsch beantwortete Fragen', ku:'پرسیارە هەڵەکان'},
+  rightQ: {de:'Richtig beantwortete Fragen', ku:'پرسیارە ڕاستەکان'},
+  unanswered: {de:'Unbeantwortete Fragen', ku:'پرسیار وەڵام نەدراوەکان'},
+  multiWrong: {de:'Mehrfach falsch beantwortet', ku:'چەندین جار هەڵە بوو'},
+  multiRight: {de:'Mehrfach richtig beantwortet', ku:'چەندین جار ڕاست بوو'},
+  translate: {de:'Kurdisch übersetzen (Sorani)', ku:'کوردیکردن (Sorani)'},
+  saved_label: {de:'gespeicherte Fragen', ku:'پرسیار پاراستوو'},
+  passed: {de:'Bestanden!', ku:'تۆ بەرز بوویتەوە!'},
+  failed: {de:'Nicht bestanden', ku:'ناکام بوویتەوە'},
+  tryAgain: {de:'Nochmal versuchen', ku:'دووبارە هەوڵبدەرەوە'},
+  backMenu: {de:'Zurück zum Menü', ku:'گەڕانەوەی مینیو'},
+  prüfung: {de:'Theorieprüfung', ku:'تاقیکردنەوەی تیۆری'},
+  simul: {de:'Simuliere die echte Prüfung', ku:'تاقیکردنەوەی ڕاستەقینە شێوەبگر'},
+  fragen: {de:'Fragen', ku:'پرسیار'},
+  minuten: {de:'Minuten', ku:'خولەک'},
+  fehler: {de:'Max. Fehler', ku:'زۆرترین هەڵە'},
+  start: {de:'Prüfung starten 🚀', ku:'دەستپێبکە 🚀'},
+  catHeader: {de:'ALLE KATEGORIEN', ku:'هەموو بابەتەکان'},
+  statsByCat: {de:'NACH KATEGORIE', ku:'بە بابەت'},
+};
+
+function t(key) { return L[key] ? (L[key][currentLang] || L[key].de) : key; }
+function td(el) {
+  const v = el.getAttribute('data-'+currentLang);
+  if(v) el.textContent = v;
+}
+
+// ── INIT ──
+window.onload = function() {
+  buildHomeScreen();
+  buildStatsScreen();
+  buildSavedScreen();
+  renderGauges();
+};
+
+function buildHomeScreen() {
+  const list = document.getElementById('catListMain');
+  list.innerHTML = '';
+  CATEGORIES.forEach((cat, i) => {
+    const pct = Math.round(cat.correct/cat.total*100);
+    const row = document.createElement('div');
+    row.className = 'cat-row';
+    row.innerHTML = `
+      <div class="cat-row-icon" style="background:${cat.color}20">${cat.icon}</div>
+      <div class="cat-row-text">
+        <div class="cat-row-name">${currentLang==='ku'?cat.nameKu:cat.name}</div>
+        <div class="cat-row-sub">${cat.correct} ${currentLang==='ku'?'ڕاست':'richtig'} · ${cat.total} ${t('fragen')}</div>
+      </div>
+      <div class="cat-mini-bars">
+        <div class="mini-bar" style="background:#FF3B30;opacity:${cat.wrong/cat.total>0?1:0.2}"></div>
+        <div class="mini-bar" style="background:#FF9500;opacity:${cat.wrong/cat.total>0.1?1:0.2}"></div>
+        <div class="mini-bar" style="background:#34C759;opacity:${pct>50?1:0.2}"></div>
+      </div>
+      <span style="color:var(--gray3);margin-left:8px">›</span>
+    `;
+    row.onclick = () => openTopic(i);
+    list.appendChild(row);
+  });
+  document.getElementById('sh-all').textContent = t('catHeader');
+}
+
+function openTopic(catIdx) {
+  currentCatIndex = catIdx;
+  const cat = CATEGORIES[catIdx];
+  const pct = Math.round(cat.correct/cat.total*100);
+  
+  document.getElementById('topicHeroTitle').textContent = currentLang==='ku'?cat.nameKu:cat.name;
+  document.getElementById('topicHeroSub').textContent = `${cat.correct} ${currentLang==='ku'?'پرسیار ڕاست':'Fragen richtig beantwortet'}`;
+  document.getElementById('topicBadgePct').textContent = pct+'%';
+  
+  // Multi-segment progress bar
+  const bar = document.getElementById('topicMultibar');
+  const cPct = cat.correct/cat.total*100;
+  const wPct = cat.wrong/cat.total*100;
+  const uPct = cat.unanswered/cat.total*100;
+  bar.innerHTML = `
+    <div class="hero-bar-seg" style="flex:${cPct};background:#34C759"></div>
+    <div class="hero-bar-seg" style="flex:${wPct};background:#FF9500"></div>
+    <div class="hero-bar-seg" style="flex:${uPct};background:var(--gray3)"></div>
+  `;
+  
+  // Hero image - use first question image from this category
+  const catQ = QUESTIONS.filter(q=>q.cat===cat.name&&q.img);
+  const img = document.getElementById('topicHeroImg');
+  if(catQ.length>0) { img.src=catQ[0].img; img.style.display='block'; }
+  else { img.style.display='none'; }
+
+  // Learn modes
+  const modes = [
+    {icon:'♾️',label:t('allQ'),count:cat.total,bg:'#A259FF',mode:'all'},
+    {icon:'✗✗',label:t('multiWrong'),count:cat.wrong,bg:'#FF3B30',mode:'wrong'},
+    {icon:'✗',label:t('wrongQ'),count:Math.floor(cat.wrong*0.7),bg:'#FF9500',mode:'wrong1'},
+    {icon:'✓',label:t('rightQ'),count:cat.correct,bg:'#34C759',mode:'right'},
+    {icon:'✓✓',label:t('multiRight'),count:Math.floor(cat.correct*0.7),bg:'#86c57a',mode:'right2'},
+    {icon:'⊙',label:t('unanswered'),count:cat.unanswered,bg:'#8E8E93',mode:'unanswered'},
+  ];
+  const modeList = document.getElementById('learnModeList');
+  modeList.innerHTML = '';
+  modes.forEach(m => {
+    const row = document.createElement('div');
+    row.className = 'learn-mode-row';
+    row.innerHTML = `
+      <div class="learn-mode-icon">${m.icon}</div>
+      <div class="learn-mode-label">${m.label}</div>
+      <div class="learn-mode-count" style="background:${m.bg}22;color:${m.bg}">${m.count}</div>
+      <span class="chevron">›</span>
+    `;
+    row.onclick = () => startLearnMode(catIdx, m.mode);
+    modeList.appendChild(row);
+  });
+
+  showScreen('topic');
+  document.getElementById('navTitle').textContent = currentLang==='ku'?cat.nameKu:cat.name;
+  document.getElementById('navBack').classList.remove('hidden');
+  document.getElementById('navRight').innerHTML = '';
+}
+
+function startLearnMode(catIdx, mode) {
+  const cat = CATEGORIES[catIdx];
+  let qs = QUESTIONS.filter(q=>q.cat===cat.name);
+  if(mode==='wrong'||mode==='wrong1') qs = qs.filter((_,i)=>i%3===0||i%5===0).slice(0,Math.max(1,qs.length/2));
+  if(mode==='right'||mode==='right2') qs = qs.filter((_,i)=>i%2===0);
+  if(mode==='unanswered') qs = qs.filter((_,i)=>i%4===0);
+  if(qs.length===0) qs = QUESTIONS.filter(q=>q.cat===cat.name);
+  currentQList = qs;
+  currentQIndex = 0;
+  showQuestion();
+}
+
+function showQuestion() {
+  if(currentQIndex>=currentQList.length) { goBack(); return; }
+  const q = currentQList[currentQIndex];
+  const cat = CATEGORIES.find(c=>c.name===q.cat)||CATEGORIES[0];
+  
+  document.getElementById('qCatAvatar').textContent = cat.icon;
+  document.getElementById('qCatAvatar').style.background = cat.color+'20';
+  document.getElementById('qCatName').textContent = currentLang==='ku'?cat.nameKu:cat.name;
+  document.getElementById('qHeaderNum').textContent = `${t('question')} ${currentQIndex+1} | ${currentQList.length}`;
+  document.getElementById('qStar').textContent = bookmarks.has(currentQIndex)?'★':'☆';
+  document.getElementById('qStar').className = 'q-star'+(bookmarks.has(currentQIndex)?' active':'');
+  document.getElementById('qPts').textContent = q.points+' Pkt';
+  document.getElementById('qText').textContent = q.de;
+  document.getElementById('qText').dir = 'ltr';
+  document.getElementById('kuTranslation').classList.add('hidden');
+  document.getElementById('kuTranslation').textContent = '';
+  document.getElementById('translateBtnLabel').textContent = t('translate');
+  document.getElementById('translateSpinner').classList.add('hidden');
+
+  // Image
+  if(q.img) {
+    document.getElementById('qNoImage').classList.add('hidden');
+    document.getElementById('qImgContainer').classList.remove('hidden');
+    document.getElementById('qImg').src = q.img;
+  } else {
+    document.getElementById('qNoImage').classList.remove('hidden');
+    document.getElementById('qImgContainer').classList.add('hidden');
+  }
+
+  // Answers
+  const tl = document.getElementById('toggleList');
+  tl.innerHTML = '';
+  const ans = q.answers_de;
+  const prev = answered[q.id]||null;
+  ans.forEach((a,i)=>{
+    const row = document.createElement('div');
+    row.className='toggle-row';
+    let toggleClass='toggle';
+    let truthHtml='';
+    if(prev!==null){
+      const isCorrect=q.correct.includes(i);
+      const wasSelected=prev.includes(i);
+      if(wasSelected&&isCorrect) toggleClass='toggle correct on';
+      else if(wasSelected&&!isCorrect) toggleClass='toggle wrong-on';
+      else if(!wasSelected&&isCorrect) toggleClass='toggle correct on';
+      truthHtml=`<div class="toggle-truth">⊙ ${isCorrect?t('true'):t('false')}</div>`;
+    }
+    row.innerHTML=`
+      <div class="toggle-wrap"><div class="${toggleClass}" id="tog_${i}"></div></div>
+      <div>
+        <div class="toggle-text">${a}</div>
+        ${truthHtml}
+      </div>`;
+    if(prev===null) row.onclick=()=>handleAnswer(i);
+    tl.appendChild(row);
+  });
+
+  // Result banner
+  const existing = document.getElementById('resultBanner');
+  if(existing) existing.remove();
+  if(prev!==null) {
+    const correctSet = new Set(q.correct);
+    const selectedSet = new Set(prev);
+    const isRight = [...correctSet].every(c=>selectedSet.has(c)) && [...selectedSet].every(s=>correctSet.has(s));
+    const banner = document.createElement('div');
+    banner.id='resultBanner';
+    banner.className='result-banner '+(isRight?'richtig':'falsch');
+    banner.textContent = isRight?t('correct'):t('wrong');
+    tl.parentElement.insertBefore(banner, tl);
+  }
+
+  // Explanation
+  const expBox = document.getElementById('explanationBox');
+  if(prev!==null){
+    expBox.classList.remove('hidden');
+    document.getElementById('expLabel').textContent = t('explanation');
+    document.getElementById('expText').textContent = q.explanation_de;
+    document.getElementById('kuExplanation').classList.add('hidden');
+  } else {
+    expBox.classList.add('hidden');
+  }
+
+  const fertigBtn=document.getElementById('fertigBtn');
+  if(prev!==null){
+    fertigBtn.classList.remove('hidden');
+    fertigBtn.textContent=currentQIndex<currentQList.length-1?t('next'):t('fertig');
+  } else {
+    fertigBtn.classList.add('hidden');
+  }
+
+  showScreen('question');
+  document.getElementById('navTitle').textContent = `${t('question')} ${currentQIndex+1} / ${currentQList.length}`;
+  document.getElementById('navBack').classList.remove('hidden');
+  document.getElementById('navRight').innerHTML = '';
+}
+
+function handleAnswer(idx) {
+  const q = currentQList[currentQIndex];
+  if(answered[q.id]) return;
+  // For multi: toggle; for single: select one
+  if(!answered[q.id]) answered[q.id]=[];
+  if(q.multi){
+    const pos=answered[q.id].indexOf(idx);
+    if(pos>-1) answered[q.id].splice(pos,1);
+    else answered[q.id].push(idx);
+    // Update toggle visual
+    const tog=document.getElementById('tog_'+idx);
+    if(tog){tog.classList.toggle('on',answered[q.id].includes(idx));}
+  } else {
+    // Single: submit immediately
+    answered[q.id]=[idx];
+    showQuestion();
+  }
+}
+
+function nextQuestion() {
+  const q = currentQList[currentQIndex];
+  // For multi, submit current state
+  if(q.multi && !answered[q.id]) { answered[q.id]=[]; }
+  currentQIndex++;
+  showQuestion();
+}
+
+function toggleStar() {
+  if(bookmarks.has(currentQIndex)) bookmarks.delete(currentQIndex);
+  else bookmarks.add(currentQIndex);
+  document.getElementById('qStar').textContent=bookmarks.has(currentQIndex)?'★':'☆';
+  document.getElementById('qStar').className='q-star'+(bookmarks.has(currentQIndex)?' active':'');
+  buildSavedScreen();
+}
+
+function showHint(){
+  const q=currentQList[currentQIndex];
+  if(!q) return;
+  alert((currentLang==='ku'?'راهنمایی:
+':'Hinweis:
+')+q.explanation_de.substring(0,100)+'...');
+}
+
+// ── TRANSLATE ──
+async function translateQuestion() {
+  const q = currentQList[currentQIndex];
+  if(!q) return;
+  const btn = document.getElementById('translateBtn');
+  const spinner = document.getElementById('translateSpinner');
+  const label = document.getElementById('translateBtnLabel');
+  const kuDiv = document.getElementById('kuTranslation');
+  spinner.classList.remove('hidden');
+  label.textContent = '...';
+  try {
+    const text = q.de + '
+
+' + q.answers_de.join('
+');
+    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=de&tl=ckb&dt=t&q=${encodeURIComponent(text)}`;
+    const resp = await fetch(url);
+    const data = await resp.json();
+    const translated = data[0].map(s=>s[0]).join('');
+    kuDiv.textContent = translated;
+    kuDiv.classList.remove('hidden');
+    // Also translate explanation if shown
+    if(!document.getElementById('explanationBox').classList.contains('hidden')){
+      const url2=`https://translate.googleapis.com/translate_a/single?client=gtx&sl=de&tl=ckb&dt=t&q=${encodeURIComponent(q.explanation_de)}`;
+      const r2=await fetch(url2);
+      const d2=await r2.json();
+      const t2=d2[0].map(s=>s[0]).join('');
+      document.getElementById('kuExplanation').textContent=t2;
+      document.getElementById('kuExplanation').classList.remove('hidden');
+    }
+    label.textContent='✓ '+t('translate');
+  } catch(e) {
+    kuDiv.textContent='⚠️ '+(currentLang==='ku'?'وەرگێڕان سەرکەوتوو نەبوو. پەیوەندی ئینتەرنێت بپشکنە.':'Übersetzung fehlgeschlagen. Internetverbindung prüfen.');
+    kuDiv.classList.remove('hidden');
+    label.textContent=t('translate');
+  }
+  spinner.classList.add('hidden');
+}
+
+// ── EXAM ──
+function startExam() {
+  examQuestions = [...QUESTIONS].sort(()=>Math.random()-0.5).slice(0,20);
+  examAnswers = {};
+  examIndex = 0;
+  examTimeLeft = 45*60;
+  if(examTimer) clearInterval(examTimer);
+  examTimer = setInterval(()=>{
+    examTimeLeft--;
+    if(examTimeLeft<=0){clearInterval(examTimer);finishExam();}
+    updateExamTimer();
+  },1000);
+  document.getElementById('examSetup').classList.add('hidden');
+  document.getElementById('examActive').classList.remove('hidden');
+  document.getElementById('examResult').classList.add('hidden');
+  buildExamQGrid();
+  renderExamQuestion();
+}
+
+function updateExamTimer(){
+  const m=Math.floor(examTimeLeft/60).toString().padStart(2,'0');
+  const s=(examTimeLeft%60).toString().padStart(2,'0');
+  const el=document.getElementById('examTimer');
+  el.textContent=m+':'+s;
+  el.className='exam-timer'+(examTimeLeft<300?' warn':'');
+}
+
+function buildExamQGrid(){
+  const grid=document.getElementById('examQGrid');
+  grid.innerHTML='';
+  examQuestions.forEach((_,i)=>{
+    const d=document.createElement('div');
+    d.className='q-grid-num '+(i===examIndex?'current':examAnswers[i]!==undefined?(examAnswers[i].correct?'correct':'wrong'):'unanswered');
+    d.textContent=i+1;
+    d.id='egn_'+i;
+    d.onclick=()=>{examIndex=i;renderExamQuestion();};
+    grid.appendChild(d);
+  });
+}
+
+function renderExamQuestion(){
+  const q=examQuestions[examIndex];
+  const cat=CATEGORIES.find(c=>c.name===q.cat)||CATEGORIES[0];
+  // Progress
+  const pct=(examIndex/examQuestions.length*100);
+  document.getElementById('examProgressFill').style.width=pct+'%';
+  document.getElementById('examQNum').textContent=(examIndex+1)+' / '+examQuestions.length;
+  // Update grid highlight
+  document.querySelectorAll('.q-grid-num').forEach((d,i)=>{
+    d.className='q-grid-num '+(i===examIndex?'current':examAnswers[i]!==undefined?(examAnswers[i].correct?'correct':'wrong'):'unanswered');
+  });
+  // Body
+  const body=document.getElementById('examQBody');
+  const prev=examAnswers[examIndex];
+  let imgHtml='';
+  if(q.img) imgHtml=`<div class="q-image-wrap" style="height:160px"><img src="${q.img}" style="width:100%;height:160px;object-fit:cover"/><div class="q-pts">${q.points} Pkt</div></div>`;
+  else imgHtml=`<div class="q-no-image" style="height:80px;font-size:32px">🚗</div>`;
+  let answersHtml='';
+  q.answers_de.forEach((a,i)=>{
+    let cls='toggle';
+    let truth='';
+    if(prev!==undefined){
+      const isC=q.correct.includes(i);
+      const wasSel=prev.selected.includes(i);
+      if(wasSel&&isC) cls='toggle correct on';
+      else if(wasSel&&!isC) cls='toggle wrong-on';
+      else if(!wasSel&&isC) cls='toggle correct on';
+      truth=`<div class="toggle-truth">⊙ ${isC?t('true'):t('false')}</div>`;
+    }
+    answersHtml+=`<div class="toggle-row" onclick="${prev===undefined?`examAnswer(${i})`:''}" style="${prev!==undefined?'cursor:default':''}">
+      <div class="toggle-wrap"><div class="${cls}"></div></div>
+      <div><div class="toggle-text">${a}</div>${truth}</div>
+    </div>`;
+  });
+  let bannerHtml='';
+  if(prev!==undefined) {
+    bannerHtml=`<div class="result-banner ${prev.correct?'richtig':'falsch'}">${prev.correct?t('correct'):t('wrong')}</div>`;
+  }
+  let bottomHtml='';
+  if(prev!==undefined){
+    bottomHtml=`<div style="padding:10px 16px">
+      <div class="explanation-box">
+        <div class="explanation-label">💡 ${t('explanation')}</div>
+        <div>${q.explanation_de}</div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:8px">
+        ${examIndex<examQuestions.length-1?`<button class="next-btn" onclick="examNext()">${t('next')}</button>`:`<button class="next-btn" onclick="finishExam()">${currentLang==='ku'?'دامەزراندن':'Auswerten'} ✓</button>`}
+      </div>
+    </div>`;
+  } else {
+    if(q.multi) bottomHtml=`<div style="padding:10px 16px;display:flex;justify-content:flex-end">
+      <button class="next-btn" onclick="submitMultiExam()">${currentLang==='ku'?'دامەزراندن':'Bestätigen'}</button></div>`;
+  }
+  body.innerHTML=imgHtml+`<div class="q-body"><div class="q-text">${q.de}</div></div>`+bannerHtml+'<div class="toggle-list">'+answersHtml+'</div>'+bottomHtml;
+}
+
+let examMultiSelected=[];
+function examAnswer(idx){
+  const q=examQuestions[examIndex];
+  if(examAnswers[examIndex]!==undefined) return;
+  if(q.multi){
+    if(!examMultiSelected.includes(idx)) examMultiSelected.push(idx);
+    else examMultiSelected=examMultiSelected.filter(x=>x!==idx);
+    renderExamQuestion();
+    return;
+  }
+  const isCorrect=q.correct.includes(idx)&&q.correct.length===1;
+  examAnswers[examIndex]={selected:[idx],correct:isCorrect};
+  buildExamQGrid();
+  renderExamQuestion();
+}
+function submitMultiExam(){
+  const q=examQuestions[examIndex];
+  const sel=examMultiSelected.length>0?examMultiSelected:[0];
+  const cSet=new Set(q.correct);const sSet=new Set(sel);
+  const ok=[...cSet].every(c=>sSet.has(c))&&[...sSet].every(s=>cSet.has(s));
+  examAnswers[examIndex]={selected:sel,correct:ok};
+  examMultiSelected=[];
+  buildExamQGrid();
+  renderExamQuestion();
+}
+function examNext(){
+  examIndex++;
+  if(examIndex>=examQuestions.length) finishExam();
+  else renderExamQuestion();
+}
+function finishExam(){
+  clearInterval(examTimer);
+  const correct=Object.values(examAnswers).filter(a=>a.correct).length;
+  const total=examQuestions.length;
+  const passed=correct>=Math.ceil(total*0.75);
+  document.getElementById('examActive').classList.add('hidden');
+  document.getElementById('examResult').classList.remove('hidden');
+  const hero=document.getElementById('resultHero');
+  hero.className='result-hero '+(passed?'pass':'fail');
+  document.getElementById('resultEmoji').textContent=passed?'🎉':'😔';
+  document.getElementById('resultVerdict').textContent=passed?t('passed'):t('failed');
+  document.getElementById('resultVerdict').className='result-verdict '+(passed?'pass':'fail');
+  document.getElementById('resultSub').textContent=correct+'/'+total+' '+(currentLang==='ku'?'ڕاست':'richtig');
+  // Stats row
+  const sr=document.getElementById('resultStatsRow');
+  const timeTaken=45*60-examTimeLeft;
+  const mm=Math.floor(timeTaken/60).toString().padStart(2,'0');
+  const ss=(timeTaken%60).toString().padStart(2,'0');
+  sr.innerHTML=`
+    <div class="result-stat"><div class="result-stat-val">${correct}/${total}</div><div class="result-stat-label">${currentLang==='ku'?'ڕاست':'Richtig'}</div></div>
+    <div class="result-stat"><div class="result-stat-val">${mm}:${ss}</div><div class="result-stat-label">${currentLang==='ku'?'کات':'Zeit'}</div></div>
+    <div class="result-stat"><div class="result-stat-val">${Math.round(correct/total*100)}%</div><div class="result-stat-label">${currentLang==='ku'?'ئەنجام':'Ergebnis'}</div></div>
+  `;
+  // Result grid
+  const rg=document.getElementById('resultGrid');
+  rg.innerHTML='';
+  examQuestions.forEach((q,i)=>{
+    const ans=examAnswers[i];
+    const div=document.createElement('div');
+    div.className='result-grid-item';
+    div.innerHTML=(q.img?`<img src="${q.img}" onerror="this.style.display='none'"/>`:`<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:24px">${q.cat.slice(0,1)}</div>`)+
+      `<div class="overlay-num">${i+1}</div>`+
+      (ans?`<div class="result-grid-overlay ${ans.correct?'overlay-correct':'overlay-wrong'}">${ans.correct?'✓':'✗'}</div>`:'');
+    rg.appendChild(div);
+  });
+  document.getElementById('tryAgainLabel').textContent=t('tryAgain');
+  document.getElementById('backMenuLabel').textContent=t('backMenu');
+}
+function showExamSetup(){
+  document.getElementById('examSetup').classList.remove('hidden');
+  document.getElementById('examActive').classList.add('hidden');
+  document.getElementById('examResult').classList.add('hidden');
+  updateExamLabels();
+}
+function updateExamLabels(){
+  document.getElementById('examSetupTitle').textContent=t('prüfung');
+  document.getElementById('examSetupSub').textContent=t('simul');
+  document.getElementById('em1').textContent=t('fragen');
+  document.getElementById('em2').textContent=t('minuten');
+  document.getElementById('em3').textContent=t('fehler');
+  document.getElementById('startExamBtn').textContent=t('start');
+}
+
+// ── STATS ──
+function buildStatsScreen(){
+  const el=document.getElementById('statsCats');
+  el.innerHTML='';
+  CATEGORIES.forEach(cat=>{
+    const pct=Math.round(cat.correct/cat.total*100);
+    el.innerHTML+=`<div class="stats-cat-row">
+      <div class="stats-cat-header">
+        <span class="stats-cat-name">${currentLang==='ku'?cat.nameKu:cat.name}</span>
+        <span class="stats-cat-nums">${cat.correct}/${cat.total}</span>
+      </div>
+      <div class="stats-cat-track">
+        <div class="stats-cat-fill" style="width:${pct}%;background:${cat.color}"></div>
+      </div>
+    </div>`;
+  });
+  document.getElementById('statsByCatLabel').textContent=t('statsByCat');
+}
+
+function renderGauges(){
+  const totalQ=CATEGORIES.reduce((s,c)=>s+c.total,0);
+  const totalC=CATEGORIES.reduce((s,c)=>s+c.correct,0);
+  const totalPrac=CATEGORIES.reduce((s,c)=>s+c.correct+c.wrong,0);
+  const totalW=CATEGORIES.reduce((s,c)=>s+c.wrong,0);
+  const g1=Math.round(totalC/totalQ*100);
+  const g2=Math.round(totalPrac/totalQ*100);
+  const g3=Math.round(totalW/totalQ*100);
+  const row=document.getElementById('gaugeRow');
+  const gauges=[
+    {val:g1,label:currentLang==='ku'?'ئامادەیە':'Fit für Test',color:'#34C759'},
+    {val:g2,label:currentLang==='ku'?'تاقیکراوە':'Geübt',color:'#FF9500'},
+    {val:g3,label:currentLang==='ku'?'هەڵە':'Falsch',color:'#FF3B30'},
+  ];
+  row.innerHTML=gauges.map(g=>{
+    const r=35,cx=45,cy=45,sw=8;
+    const circ=Math.PI*r;
+    const dash=circ*(g.val/100);
+    return `<div class="gauge-wrap">
+      <svg class="gauge-svg" width="90" height="55" viewBox="0 0 90 55">
+        <path d="M10,50 A${r},${r} 0 0,1 80,50" fill="none" stroke="#E5E5EA" stroke-width="${sw}" stroke-linecap="round"/>
+        <path d="M10,50 A${r},${r} 0 0,1 80,50" fill="none" stroke="${g.color}" stroke-width="${sw}" stroke-linecap="round"
+          stroke-dasharray="${dash} ${circ}" stroke-dashoffset="0"/>
+        <text x="45" y="44" text-anchor="middle" font-size="14" font-weight="800" fill="${g.color}" font-family="Nunito">${g.val}%</text>
+      </svg>
+      <div class="gauge-legend"><div class="gauge-dot" style="background:${g.color}"></div></div>
+      <div class="gauge-label">${g.label}</div>
+    </div>`;
+  }).join('');
+}
+
+// ── SAVED ──
+function buildSavedScreen(){
+  const list=document.getElementById('savedList');
+  list.innerHTML='';
+  const savedQs=QUESTIONS.filter((_,i)=>bookmarks.has(i));
+  document.getElementById('savedCount').textContent=savedQs.length+' '+t('saved_label');
+  savedQs.forEach((q,i)=>{
+    const cat=CATEGORIES.find(c=>c.name===q.cat)||CATEGORIES[0];
+    const card=document.createElement('div');
+    card.className='saved-card';
+    card.innerHTML=(q.img?`<img class="saved-card-img" src="${q.img}" onerror="this.style.display='none'" alt=""/>`:'')+
+      `<div class="saved-card-body">
+        <div class="saved-cat-chip" style="background:${cat.color}20;color:${cat.color}">${cat.icon} ${currentLang==='ku'?cat.nameKu:cat.name}</div>
+        <div class="saved-q-text">${q.de}</div>
+        <div class="saved-answers">`+
+        q.answers_de.map((a,ai)=>`<div class="saved-ans-row ${q.correct.includes(ai)?'saved-ans-correct':'saved-ans-wrong'}">${q.correct.includes(ai)?'✓ ':''}${a}</div>`).join('')+
+      `</div></div>`;
+    list.appendChild(card);
+  });
+}
+
+// ── LANG ──
+function setLang(lang) {
+  currentLang = lang;
+  document.getElementById('btnDE').classList.toggle('active', lang==='de');
+  document.getElementById('btnKU').classList.toggle('active', lang==='ku');
+  // Update all data-de/data-ku elements
+  document.querySelectorAll('[data-de]').forEach(el=>td(el));
+  buildHomeScreen();
+  buildStatsScreen();
+  renderGauges();
+  buildSavedScreen();
+  updateExamLabels();
+  if(currentTab==='question') showQuestion();
+}
+
+// ── NAVIGATION ──
+function setTab(tab) {
+  currentTab = tab;
+  ['home','topic','exam','stats','saved','question'].forEach(s=>{
+    const el=document.getElementById('screen-'+s);
+    if(el) el.classList.add('hidden');
+  });
+  document.querySelectorAll('.tab-item').forEach(t=>t.classList.remove('active'));
+  const tabMap={'home':'home','topic':'learn','exam':'exam','stats':'stats','saved':'saved'};
+  const tabId=tabMap[tab]||tab;
+  const tabEl=document.getElementById('tab-'+tabId);
+  if(tabEl) tabEl.classList.add('active');
+  const screenEl=document.getElementById('screen-'+tab);
+  if(screenEl) screenEl.classList.remove('hidden');
+  // Reset nav
+  document.getElementById('navBack').classList.add('hidden');
+  document.getElementById('navRight').innerHTML=`<div class="lang-toggle">
+    <button class="lang-btn ${currentLang==='de'?'active':''}" id="btnDE" onclick="setLang('de')">🇩🇪 DE</button>
+    <button class="lang-btn ${currentLang==='ku'?'active':''}" id="btnKU" onclick="setLang('ku')">
+      <img src="${FLAG_SRC}" alt="KU"/> KU
+    </button>
+  </div>`;
+  const titles={home:currentLang==='ku'?'ماڵ':'Führerschein',exam:t('exam'),stats:t('stats'),saved:t('saved')};
+  document.getElementById('navTitle').textContent=titles[tab]||'';
+  if(tab==='topic' && currentCatIndex!==undefined) openTopic(currentCatIndex);
+  if(tab==='exam') showExamSetup();
+}
+
+function showScreen(name){
+  ['home','topic','question','exam','stats','saved'].forEach(s=>{
+    const el=document.getElementById('screen-'+s);
+    if(el) el.classList.add('hidden');
+  });
+  const el=document.getElementById('screen-'+name);
+  if(el){el.classList.remove('hidden');el.classList.add('screen-enter');setTimeout(()=>el.classList.remove('screen-enter'),300);}
+  currentTab=name;
+}
+
+function goBack(){
+  if(currentTab==='question'){setTab('topic');openTopic(currentCatIndex);}
+  else if(currentTab==='topic'){setTab('home');}
+  else setTab('home');
+}
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then(r => console.log('SW registered:', r.scope))
+      .catch(e => console.log('SW error:', e));
+  });
+}
+</script>
+</body>
+</html>
